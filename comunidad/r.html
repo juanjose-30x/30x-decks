@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrando a la comunidad · 30X</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px}
+.c{max-width:460px;width:100%;text-align:center}
+h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 12px}p{color:#bdbdbd;font-size:17px;line-height:1.5;margin:0 0 28px}
+a.b{display:block;padding:18px 20px;border-radius:14px;font-weight:600;font-size:17px;text-decoration:none;margin-bottom:14px}
+.p{background:#E9FF7B;color:#000}.s{border:1px solid #3a3a3a;color:#fff}
+.n{font-size:64px;font-weight:800;color:#E9FF7B;margin:8px 0 4px}.k{font-size:14px;color:#8a8a8a;margin-bottom:28px}
+</style></head><body><div class="c">
+<h1 id="t">¡Listo!</h1>
+<p id="d">Te llevamos al grupo de WhatsApp de la comunidad de ventas de 30X.</p>
+<a class="b s" id="rec" target="_blank" rel="noopener" style="display:none">Abrir tu recurso en otra pestaña</a>
+<div class="n" id="n">10</div><div class="k">segundos para entrar a la comunidad</div>
+<a class="b p" id="go">Entrar al grupo de WhatsApp</a>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+var n=(q.get('n')||'').replace(/[<>"]/g,'').slice(0,40);
+var r=(q.get('r')||'').toLowerCase();
+var keep=['utm_source','utm_medium','utm_campaign','utm_content','src'];
+var u=new URLSearchParams();keep.forEach(function(k){if(q.get(k))u.set(k,q.get(k));});
+var dest='./?'+u.toString();
+document.getElementById('go').href=dest;
+if(n&&n.indexOf('{{')<0)document.getElementById('t').textContent='¡Listo, '+n+'!';
+var secs=10;
+if(/^[a-z0-9-]{3,80}$/.test(r)){
+  var ru=new URLSearchParams(u.toString());ru.set('ok','1');
+  var rec=document.getElementById('rec');rec.href='https://magnet.30x.com/'+r+'?'+ru.toString();rec.style.display='block';
+  document.getElementById('d').textContent='Abre tu recurso aquí abajo. En unos segundos te llevamos al grupo de WhatsApp de la comunidad.';
+} else { secs=3; }
+var el=document.getElementById('n');el.textContent=secs;
+var t=setInterval(function(){secs--;el.textContent=Math.max(secs,0);if(secs<=0){clearInterval(t);location.href=dest;}},1000);
+})();
+</script></body></html>
