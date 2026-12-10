@@ -47,16 +47,17 @@ fbq('init','871397058641901');fbq('track','PageView');
   }
   function elegir(d){
     var t=(d&&d.tope)||TOPE,g=(d&&d.grupos)||[];
-    for(var i=0;i<g.length;i++){if(g[i].link&&g[i].miembros<t)return g[i];}
-    return null;
+    // Rota entre TODOS los grupos con cupo (al azar), no siempre el primero.
+    var c=[];for(var i=0;i<g.length;i++){if(g[i].link&&g[i].miembros<t)c.push(g[i]);}
+    return c.length?c[Math.floor(Math.random()*c.length)]:null;
   }
-  btn.href=FALLBACK[0];
-  var to=setTimeout(function(){go(FALLBACK[0],'respaldo')},3500);
+  var FB=FALLBACK[Math.floor(Math.random()*FALLBACK.length)];btn.href=FB;
+  var to=setTimeout(function(){go(FB,'respaldo')},3500);
   fetch('grupos.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     clearTimeout(to);var g=elegir(d);
     if(g)go(g.link,g.nombre);
     else{msg.textContent='Todos los grupos están llenos en este momento. Toca el botón para intentar con el último.';btn.href=(d.grupos[d.grupos.length-1]||{}).link||FALLBACK[0];}
-  }).catch(function(){clearTimeout(to);go(FALLBACK[0],'respaldo')});
+  }).catch(function(){clearTimeout(to);go(FB,'respaldo')});
 })();
 </script>
 </body>

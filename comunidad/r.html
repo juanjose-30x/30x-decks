@@ -27,7 +27,15 @@ var dest='./?'+u.toString();
 document.getElementById('go').href=dest;
 if(n&&n.indexOf('{{')<0)document.getElementById('t').textContent='¡Listo, '+n+'!';
 var secs=10;
-if(/^[a-z0-9-]{3,80}$/.test(r)){
+// Forms de programas: quien no agenda va a la comunidad y conserva el WhatsApp de admisiones.
+var WA={ais:'https://wa.link/4qj1du',sm:'https://wa.link/bpavut',ait:'https://wa.me/12064265579?text=Hola%2C%20vengo%20de%20aplicar%20a%20AI%20Transformation%20de%2030X.%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20programa.',li:'https://wa.link/uc3ggv'};
+var wa=(q.get('wa')||'').toLowerCase();
+if(WA[wa]){
+  if(!u.get('src')){u.set('src','form-'+wa);dest='./?'+u.toString();document.getElementById('go').href=dest;}
+  document.getElementById('t').textContent=(n&&n.indexOf('{{')<0)?'¡Gracias por aplicar, '+n+'!':'¡Gracias por tu aplicación!';
+  document.getElementById('d').textContent='Mientras revisamos tu aplicación, entra gratis a la comunidad de ventas de 30X. Si quieres hablar ya con admisiones, escríbenos por WhatsApp.';
+  var w=document.getElementById('rec');w.href=WA[wa];w.textContent='Escribirnos por WhatsApp';w.style.display='block';
+} else if(/^[a-z0-9-]{3,80}$/.test(r)){
   var ru=new URLSearchParams(u.toString());ru.set('ok','1');
   var rec=document.getElementById('rec');rec.href='https://magnet.30x.com/'+r+'?'+ru.toString();rec.style.display='block';
   document.getElementById('d').textContent='Abre tu recurso aquí abajo. En unos segundos te llevamos al grupo de WhatsApp de la comunidad.';
