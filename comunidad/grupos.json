@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-26T08:00:07-05:00",
+ "actualizado": "2026-12-27T08:00:07-05:00",
  "fuente": "bridge local de WhatsApp (conteo de participantes)",
  "tope": 1000,
  "grupos": [
   {
    "nombre": "Sales | Free Community | 30X",
    "link": "https://chat.whatsapp.com/BnwkKf18J0QIGoEuzuOxUc",
-   "miembros": 483
+   "miembros": 493
   },
   {
    "nombre": "30X AI Sales Community 3.0",
@@ -26,7 +26,7 @@
   {
    "nombre": "30X AI Sales Community 2.0",
    "link": "https://chat.whatsapp.com/Ck33tiupjsQJhoGJv2ngYN",
-   "miembros": 539
+   "miembros": 537
   },
   {
    "nombre": "30X AI Sales Community 7.0",
@@ -46,7 +46,7 @@
   {
    "nombre": "30X AI Sales Community 1.0",
    "link": "https://chat.whatsapp.com/GdpZ4a51EsGG0QhfTsnWdU",
-   "miembros": 785
+   "miembros": 783
   }
  ]
 }
